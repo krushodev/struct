@@ -1,0 +1,156 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #09090b;
+  --color-bg-light: #fafafa;
+  --color-surface: #18181b;
+  --color-surface-light: #ffffff;
+  --color-surface-2: #27272a;
+  --color-surface-2-light: #f4f4f5;
+  --color-border: #27272a;
+  --color-border-light: #e4e4e7;
+  --color-accent: #6366f1;
+  --color-muted: #a1a1aa;
+  --color-muted-light: #71717a;
+  --color-fg: #fafafa;
+  --color-fg-light: #09090b;
+  --color-danger: #ef4444;
+  --color-success: #22c55e;
+  --color-pk: #eab308;
+  --color-fk: #6366f1;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family:
+    'Inter',
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+body.dark {
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+body.light {
+  background: var(--color-bg-light);
+  color: var(--color-fg-light);
+}
+
+/* ── React Flow ── */
+.react-flow__node {
+  cursor: default !important;
+}
+
+.react-flow__handle {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: var(--color-accent) !important;
+  border: 2px solid var(--color-surface) !important;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.react-flow__node:hover .react-flow__handle,
+.react-flow__handle:hover {
+  opacity: 1;
+}
+
+.react-flow__edge-path {
+  stroke: var(--color-accent) !important;
+  stroke-width: 1.5 !important;
+}
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke-width: 2.5 !important;
+}
+.react-flow__background {
+  background-color: transparent !important;
+}
+
+.react-flow__minimap {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--color-border) !important;
+}
+.react-flow__controls {
+  border-radius: 8px !important;
+  border: 1px solid var(--color-border) !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+}
+.react-flow__controls button {
+  background: var(--color-surface) !important;
+  border-bottom: 1px solid var(--color-border) !important;
+  fill: var(--color-muted) !important;
+  width: 30px !important;
+  height: 30px !important;
+}
+.react-flow__controls button:hover {
+  background: var(--color-surface-2) !important;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* ── Sidebar responsive overlay ── */
+@media (max-width: 768px) {
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: rgba(0, 0, 0, 0.5);
+  }
+  .sidebar-panel {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 40;
+    width: 300px;
+    max-width: 85vw;
+  }
+}
+@media (max-width: 640px) {
+  .sql-panel {
+    position: fixed;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 40;
+    width: 100vw !important;
+  }
+}
